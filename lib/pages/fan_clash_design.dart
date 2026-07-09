@@ -35,16 +35,16 @@ class FanColors {
   static const borderActive = Color(0xFF2E2855);
 
   /// Focus border - mint accent
-  static const borderFocus = Color(0xFFC0E6BA);
+  static const borderFocus = Color.fromARGB(255, 27, 145, 9);
 
   // ── Primary: Mint/Sage Green (#C0E6BA) ────────────────────
-  static const primary = Color(0xFFC0E6BA);
+  static const primary = Color.fromARGB(255, 26, 134, 9);
   static const primaryMuted = Color(0xFF2A3A28);
   static const primaryDim = Color(0xFF1A2A18);
   static const primaryGlow = Color(0x1AC0E6BA);
 
   // ── Secondary: Lighter Mint variant ──────────────────────
-  static const secondary = Color(0xFFD4F0CF);
+  static const secondary = Color.fromARGB(255, 25, 131, 7);
   static const secondaryDim = Color(0xFF2A3A28);
   static const secondaryGlow = Color(0x1AD4F0CF);
 

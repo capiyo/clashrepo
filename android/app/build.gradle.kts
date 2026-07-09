@@ -35,8 +35,8 @@ android {
     signingConfigs {
         create("release") {
             keyAlias      = "my-key-alias"
-            keyPassword   = "Capiyo1010"ffnm6
-            storeFile     = rootProject.file("my-release-key.jks")
+            keyPassword   = "Capiyo1010"
+            storeFile     = rootProject.file("upload-keystore.jks")
             storePassword = "Capiyo1010"
         }
     }

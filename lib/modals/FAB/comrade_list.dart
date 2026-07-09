@@ -681,7 +681,7 @@ class _ComradeListModalState extends State<ComradeListModal> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      '${comrade.numberOfBets} bets',
+                      '${comrade.numberOfBets} votes',
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,

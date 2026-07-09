@@ -2,7 +2,7 @@
 description: "Every match is a new battle. Vote on fixtures, earn points, and climb your channel's leaderboard twice a season. Watch live lineups, follow real commentary, and track stats as the game happens. The more your channel plays, the more your admin earns weekly. Your prediction. Your channel. Your clash."
 publish_to: 'none'
 
-version: 1.0.0+44
+version: 1.0.0+110
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -72,7 +72,7 @@ flutter:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/icons/clash.png"
+  image_path: "assets/icons/iconia.png"
   adaptive_icon_background: "#000000"
 
 change_app_package_name:
