@@ -44,9 +44,9 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyDb4rIhioT4vMPZjSjSXG-Y7iKY4CuAr9I',
     appId: '1:1095645826942:web:a8d0a51955731f17b1ad2f',
     messagingSenderId: '1095645826942',
-    projectId: 'clash-66865',
-    authDomain: 'clash-66865.firebaseapp.com',
-    storageBucket: 'clash-66865.firebasestorage.app',
+    projectId: 'Wembley-66865',
+    authDomain: 'Wembley-66865.firebaseapp.com',
+    storageBucket: 'Wembley-66865.firebasestorage.app',
     measurementId: 'G-55YVBHY26F',
   );
 
@@ -54,35 +54,35 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyAAKUT0cq09FAF4BIoFOwz96XC4RtyvH14',
     appId: '1:1095645826942:android:95aec01bd16621dbb1ad2f',
     messagingSenderId: '1095645826942',
-    projectId: 'clash-66865',
-    storageBucket: 'clash-66865.firebasestorage.app',
+    projectId: 'Wembley-66865',
+    storageBucket: 'Wembley-66865.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDquynDNGLuWXQzqSMpZIMdNs5Wi-H5q90',
     appId: '1:1095645826942:ios:58c29ecf5c2c3b4db1ad2f',
     messagingSenderId: '1095645826942',
-    projectId: 'clash-66865',
-    storageBucket: 'clash-66865.firebasestorage.app',
-    iosBundleId: 'com.tech.clash',
+    projectId: 'Wembley-66865',
+    storageBucket: 'Wembley-66865.firebasestorage.app',
+    iosBundleId: 'com.capiyo.wembley',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDquynDNGLuWXQzqSMpZIMdNs5Wi-H5q90',
     appId: '1:1095645826942:ios:a6b44d8237fb663cb1ad2f',
     messagingSenderId: '1095645826942',
-    projectId: 'clash-66865',
-    storageBucket: 'clash-66865.firebasestorage.app',
-    iosBundleId: 'com.tech.clash',
+    projectId: 'Wembley-66865',
+    storageBucket: 'Wembley-66865.firebasestorage.app',
+    iosBundleId: 'com.capiyo.wembley',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyDb4rIhioT4vMPZjSjSXG-Y7iKY4CuAr9I',
     appId: '1:1095645826942:web:f8712cc037704511b1ad2f',
     messagingSenderId: '1095645826942',
-    projectId: 'clash-66865',
-    authDomain: 'clash-66865.firebaseapp.com',
-    storageBucket: 'clash-66865.firebasestorage.app',
+    projectId: 'Wembley-66865',
+    authDomain: 'Wembley-66865.firebaseapp.com',
+    storageBucket: 'Wembley-66865.firebasestorage.app',
     measurementId: 'G-V96GG4MWTB',
   );
 }

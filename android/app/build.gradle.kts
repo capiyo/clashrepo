@@ -20,7 +20,7 @@ val flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "
 
 android {
     ndkVersion = "28.2.13676358"
-    namespace = "com.tech.clash"
+    namespace = "com.capiyo.wembley"
     compileSdk = 36
 
     compileOptions {
@@ -42,7 +42,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.tech.clash"
+        applicationId = "com.capiyo.wembley"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutterVersionCode

@@ -1,8 +1,8 @@
-﻿name: clash
-description: "Every match is a new battle. Vote on fixtures, earn points, and climb your channel's leaderboard twice a season. Watch live lineups, follow real commentary, and track stats as the game happens. The more your channel plays, the more your admin earns weekly. Your prediction. Your channel. Your clash."
+name: Wembley
+description: Wembley - Where Champions Are Crowned
 publish_to: 'none'
 
-version: 1.0.0+110
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -76,4 +76,4 @@ flutter_icons:
   adaptive_icon_background: "#000000"
 
 change_app_package_name:
-  package_name: com.tech.clash
+  package_name: com.capiyo.wembley

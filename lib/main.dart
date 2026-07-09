@@ -1,5 +1,5 @@
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:clash/pages/social_theme.dart';
+import 'package:Wembley/pages/social_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -11,7 +11,7 @@ import 'dart:io' show Platform;
 import 'firebase_options.dart';
 import 'dart:async';
 import 'dart:convert';
-import 'package:clash/pages/fixture_page.dart';
+import 'package:Wembley/pages/fixture_page.dart';
 import 'package:app_links/app_links.dart';
 import 'package:http/http.dart' as http;
 
@@ -20,7 +20,7 @@ import 'services/notification_service.dart';
 import 'services/auth_service.dart';
 import 'models/fixture_models.dart';
 import 'models/user_channel.dart';
-import 'modals/clash/comrades_modal.dart';
+import 'modals/Wembley/comrades_modal.dart';
 
 // ============================================================================
 // GLOBAL KEYS & COMPLETERS
@@ -111,7 +111,7 @@ class _JoinChannelDialogState extends State<_JoinChannelDialog> {
     try {
       final response = await http.post(
         Uri.parse(
-            'https://clash-api-m5mr.onrender.com/api/channels/join-by-code'),
+            'https://Wembley-api-m5mr.onrender.com/api/channels/join-by-code'),
         headers: {
           'Content-Type': 'application/json',
           if (authService.authToken != null)
@@ -1297,13 +1297,13 @@ Future<void> main() async {
     FlutterError.dumpErrorToConsole(details);
     developer.log(
       '🔥 Flutter Error: ${details.exception}',
-      name: 'ClashApp',
+      name: 'WembleyApp',
       error: details.exception,
     );
   };
 
   await initializeApp();
-  runApp(const ClashApp());
+  runApp(const WembleyApp());
 }
 
 Future<void> initializeDeepLinks() async {
@@ -1320,12 +1320,12 @@ Future<void> initializeDeepLinks() async {
 }
 
 void _handleDeepLink(Uri uri) {
-  if (uri.scheme == 'clash' && uri.host == 'join') {
+  if (uri.scheme == 'Wembley' && uri.host == 'join') {
     final segments = uri.pathSegments;
     if (segments.isEmpty) return;
     final inviteCode = segments.first.toUpperCase();
 
-    developer.log('🔗 Deep link: invite code $inviteCode', name: 'ClashApp');
+    developer.log('🔗 Deep link: invite code $inviteCode', name: 'WembleyApp');
 
     Future.delayed(const Duration(milliseconds: 500), () {
       _showJoinChannelDialog(inviteCode);
@@ -1341,13 +1341,13 @@ Future<void> _showJoinChannelDialog(String inviteCode) async {
   try {
     final response = await http.get(
       Uri.parse(
-          'https://clash-api-m5mr.onrender.com/api/channels/invite/$inviteCode'),
+          'https://Wembley-api-m5mr.onrender.com/api/channels/invite/$inviteCode'),
     );
     if (response.statusCode == 200) {
       channelData = json.decode(response.body);
     }
   } catch (e) {
-    developer.log('❌ Failed to fetch channel: $e', name: 'ClashApp');
+    developer.log('❌ Failed to fetch channel: $e', name: 'WembleyApp');
   }
 
   if (!context.mounted) return;
@@ -1372,15 +1372,15 @@ Future<void> _showJoinChannelDialog(String inviteCode) async {
 
 Future<void> initializeApp() async {
   try {
-    developer.log('🔥 Initializing Firebase…', name: 'ClashApp');
+    developer.log('🔥 Initializing Firebase…', name: 'WembleyApp');
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    developer.log('✅ Firebase initialized', name: 'ClashApp');
+    developer.log('✅ Firebase initialized', name: 'WembleyApp');
     await initializeDeepLinks();
 
     await AuthService().initialize();
-    developer.log('✅ AuthService initialized', name: 'ClashApp');
+    developer.log('✅ AuthService initialized', name: 'WembleyApp');
 
     if (!kIsWeb) {
       await initializeFCM();
@@ -1388,9 +1388,9 @@ Future<void> initializeApp() async {
 
     if (!kIsWeb) {
       try {
-        developer.log('📱 Initializing Google Mobile Ads…', name: 'ClashApp');
+        developer.log('📱 Initializing Google Mobile Ads…', name: 'WembleyApp');
         await MobileAds.instance.initialize();
-        developer.log('✅ Google Mobile Ads SDK initialized', name: 'ClashApp');
+        developer.log('✅ Google Mobile Ads SDK initialized', name: 'WembleyApp');
 
         if (kDebugMode) {
           final testDeviceIds = <String>[];
@@ -1399,7 +1399,7 @@ Future<void> initializeApp() async {
             testDeviceIds.add('EMULATOR');
             developer.log(
               '📱 Emulator detected - adding EMULATOR test device',
-              name: 'ClashApp',
+              name: 'WembleyApp',
             );
           }
 
@@ -1411,12 +1411,12 @@ Future<void> initializeApp() async {
           );
           developer.log(
             '✅ Test mode configured with ${testDeviceIds.length} test devices',
-            name: 'ClashApp',
+            name: 'WembleyApp',
           );
         }
 
         adsInitCompleter.complete();
-        developer.log('✅ adsInitCompleter completed', name: 'ClashApp');
+        developer.log('✅ adsInitCompleter completed', name: 'WembleyApp');
 
         if (kDebugMode) {
           await Future.delayed(const Duration(seconds: 1));
@@ -1429,14 +1429,14 @@ Future<void> initializeApp() async {
               onAdLoaded: (ad) {
                 developer.log(
                   '🎯✅ TEST AD LOADED SUCCESSFULLY!',
-                  name: 'ClashApp',
+                  name: 'WembleyApp',
                 );
                 ad.dispose();
               },
               onAdFailedToLoad: (ad, error) {
                 developer.log(
                   '🎯❌ TEST AD FAILED: ${error.code} - ${error.message}',
-                  name: 'ClashApp',
+                  name: 'WembleyApp',
                 );
                 ad.dispose();
               },
@@ -1445,17 +1445,17 @@ Future<void> initializeApp() async {
           testAd.load();
         }
       } catch (e) {
-        developer.log('⚠️ Ads initialization error: $e', name: 'ClashApp');
+        developer.log('⚠️ Ads initialization error: $e', name: 'WembleyApp');
         if (!adsInitCompleter.isCompleted) {
           adsInitCompleter.completeError(e);
         }
       }
     } else {
-      developer.log('🌐 Web platform - ads not supported', name: 'ClashApp');
+      developer.log('🌐 Web platform - ads not supported', name: 'WembleyApp');
       adsInitCompleter.complete();
     }
   } catch (e) {
-    developer.log('❌ Initialization error: $e', name: 'ClashApp');
+    developer.log('❌ Initialization error: $e', name: 'WembleyApp');
     if (!adsInitCompleter.isCompleted) {
       adsInitCompleter.completeError(e);
     }
@@ -1468,36 +1468,36 @@ Future<void> initializeApp() async {
 
 Future<void> initializeFCM() async {
   try {
-    developer.log('🔔 Initializing FCM…', name: 'ClashApp');
+    developer.log('🔔 Initializing FCM…', name: 'WembleyApp');
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
     final settings = await FirebaseMessaging.instance.requestPermission();
     if (settings.authorizationStatus != AuthorizationStatus.authorized) {
-      developer.log('⚠️ FCM permission denied', name: 'ClashApp');
+      developer.log('⚠️ FCM permission denied', name: 'WembleyApp');
       return;
     }
 
-    developer.log('✅ FCM permissions granted', name: 'ClashApp');
+    developer.log('✅ FCM permissions granted', name: 'WembleyApp');
 
     final token = await FirebaseMessaging.instance.getToken();
     if (token != null) {
       developer.log(
         '📱 FCM Token: ${token.substring(0, token.length > 20 ? 20 : token.length)}…',
-        name: 'ClashApp',
+        name: 'WembleyApp',
       );
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('fcm_token', token);
     }
 
     FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
-      developer.log('🔄 FCM Token refreshed', name: 'ClashApp');
+      developer.log('🔄 FCM Token refreshed', name: 'WembleyApp');
       SharedPreferences.getInstance().then((prefs) {
         prefs.setString('fcm_token', newToken);
       });
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      developer.log('🔔 Foreground FCM message', name: 'ClashApp');
+      developer.log('🔔 Foreground FCM message', name: 'WembleyApp');
       final payload = _buildPayload(message);
 
       if (payload['type'] == 'comrade_added') {
@@ -1523,7 +1523,7 @@ Future<void> initializeFCM() async {
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      developer.log('🔔 App resumed from notification tap', name: 'ClashApp');
+      developer.log('🔔 App resumed from notification tap', name: 'WembleyApp');
       _handleNotificationClick(message.data);
     });
 
@@ -1531,7 +1531,7 @@ Future<void> initializeFCM() async {
     if (initialMessage != null) {
       developer.log(
         '🔔 App launched from terminated state via notification',
-        name: 'ClashApp',
+        name: 'WembleyApp',
       );
       Future.delayed(
         const Duration(milliseconds: 500),
@@ -1539,7 +1539,7 @@ Future<void> initializeFCM() async {
       );
     }
   } catch (e) {
-    developer.log('❌ FCM initialization error: $e', name: 'ClashApp');
+    developer.log('❌ FCM initialization error: $e', name: 'WembleyApp');
   }
 }
 
@@ -1577,14 +1577,14 @@ void _handleNotificationClick(Map<String, dynamic> data) {
 // MAIN APP WIDGET
 // ============================================================================
 
-class ClashApp extends StatefulWidget {
-  const ClashApp({super.key});
+class WembleyApp extends StatefulWidget {
+  const WembleyApp({super.key});
 
   @override
-  State<ClashApp> createState() => _ClashAppState();
+  State<WembleyApp> createState() => _WembleyAppState();
 }
 
-class _ClashAppState extends State<ClashApp> {
+class _WembleyAppState extends State<WembleyApp> {
   final AuthService _authService = AuthService();
   bool _isLoggedIn = false;
   String? _userId;
@@ -1606,7 +1606,7 @@ class _ClashAppState extends State<ClashApp> {
     if (pending.isNotEmpty) {
       developer.log(
         '📱 Found ${pending.length} pending notifications',
-        name: 'ClashApp',
+        name: 'WembleyApp',
       );
       await prefs.remove('pending_notifications');
     }
@@ -1651,7 +1651,7 @@ class _ClashAppState extends State<ClashApp> {
 
     return MaterialApp(
       builder: SocialTheme.builder,
-      title: 'clash',
+      title: 'Wembley',
       debugShowCheckedModeBanner: false,
       navigatorKey: navigatorKey,
       scaffoldMessengerKey: messengerKey,
